@@ -33,7 +33,7 @@ class CalculatorController extends GetxController {
       return;
     }
 
-    // prevent operator as first char (except minus for negative numbers)
+ 
     if (_isOp(v) && d == '0' && v != '-') return;
 
     // prevent two operators in a row -> replace last operator
@@ -42,7 +42,7 @@ class CalculatorController extends GetxController {
       return;
     }
 
-    // dot logic: only one dot per number
+   
     if (v == '.') {
       int lastOp = -1;
       for (int i = d.length - 1; i >= 0; i--) {
@@ -55,7 +55,6 @@ class CalculatorController extends GetxController {
       if (lastNum.contains('.')) return; // already has dot
     }
 
-    // normal append (replace leading zero)
     display.value = (d == '0' && v != '.') ? v : d + v;
   }
 
@@ -72,7 +71,7 @@ class CalculatorController extends GetxController {
       Expression expression = p.parse(exp);
       double eval = expression.evaluate(EvaluationType.REAL, ContextModel());
 
-      // format result: show integer without .0
+    
       if (eval % 1 == 0) {
         display.value = eval.toInt().toString();
       } else {
